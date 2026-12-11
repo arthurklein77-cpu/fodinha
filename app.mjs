@@ -50,13 +50,13 @@ function renderSeats() {
   $('#seats').innerHTML = players.map(p => {
     const isTurn = game && ['bidding', 'playing'].includes(game.phase) && game.turn === p.id;
     const showBlind = game?.size === 1 && game.phase === 'bidding' && p.id !== 0 && !p.out;
-    const cards = p.out || p.id === 0 ? '' : showBlind ? cardHTML(p.hand[0], { small: true }) : `<div class="mini-hand">${Array.from({ length: game ? p.hand.length : 3 }, (_, i) => `<span style="--i:${i}"></span>`).join('')}</div>`;
-    return `<div class="seat seat-${p.id} ${p.out ? 'out' : ''} ${isTurn ? 'is-turn' : ''}"><div class="seat-person">${p.id === 0 ? '<span class="you-symbol">♣</span>' : portrait(p.id)}${isTurn ? '<span class="turn-dot"></span>' : ''}</div><span class="seat-name">${p.name}${p.id === 0 ? ' <small>(você)</small>' : ''}</span><span class="seat-info">${p.out ? 'TÁ FORA' : p.bid === null ? (isTurn ? 'fazendo a chamada…' : 'na mesa') : ''}</span>${roundTokens(p)}${cards}</div>`;
+    const cards = p.out || p.id === 0 ? '' : showBlind ? cardHTML(p.hand[0], { small: true }) : `<div class="mini-hand">${Array.from({ length: game ? p.hand.length : 3 }, (_, i) => `<span style="--i:${i};--hand-offset:${i - ((game ? p.hand.length : 3) - 1) / 2}"></span>`).join('')}</div>`;
+    return `<div class="seat seat-${p.id} ${p.out ? 'out' : ''} ${isTurn ? 'is-turn' : ''}"><div class="player-hub">${cards}<div class="seat-person">${p.id === 0 ? '<span class="you-symbol">♣</span>' : portrait(p.id)}${isTurn ? '<span class="turn-dot"></span>' : ''}</div></div><span class="seat-name">${p.name}${p.id === 0 ? ' <small>(você)</small>' : ''}</span><span class="seat-info">${p.out ? 'TÁ FORA' : p.bid === null ? (isTurn ? 'fazendo a chamada…' : 'na mesa') : ''}</span>${roundTokens(p)}</div>`;
   }).join('');
 }
 function renderCenter() {
   if (!game) {
-    $('#center').innerHTML = `<div class="welcome-center"><span class="table-kicker">CHEGA MAIS, PUXA UMA CADEIRA.</span><div class="welcome-cards">${cardHTML({ rank: 3, suit: 'espada' }, { index: 1 })}${cardHTML({ rank: 1, suit: 'copas' })}${cardHTML({ rank: 7, suit: 'ouro' }, { index: 1 })}</div><h2>Carta na mesa.<br>Palpite na ponta da língua.</h2><p>A turma já chegou. Só falta você chamar.</p></div>`;
+    $('#center').innerHTML = `<div class="welcome-center"><span class="table-kicker">CHEGA MAIS, PUXA UMA CADEIRA.</span><div class="welcome-cards">${cardHTML({ rank: 3, suit: 'espada' }, { index: 1 })}${cardHTML({ rank: 1, suit: 'copas' })}${cardHTML({ rank: 7, suit: 'ouro' }, { index: 1 })}</div><h2>Carta na mesa.<br>Chama e se vira.</h2><p>A turma já chegou. Só falta você chamar.</p></div>`;
     $('#human-hand').innerHTML = '';
     return;
   }
@@ -77,7 +77,7 @@ function renderBottom() {
 function renderActions() {
   $('#action-panel').hidden = game?.phase === 'bidding';
   if (!game) {
-    $('#action-panel').innerHTML = '<div class="action-icon">✳</div><div><h3>O palpite é seu. O risco também.</h3><p>Escolha as regras ao lado e sente com essa turma.</p></div><span class="handwritten">boa sorte, viu?</span>';
+    $('#action-panel').innerHTML = '<div class="action-icon">✳</div><div><h3>Senta e chama.</h3><p>Ajusta as regras e bora.</p></div><span class="handwritten">boa sorte, viu?</span>';
     return;
   }
   const phase = game.phase;
