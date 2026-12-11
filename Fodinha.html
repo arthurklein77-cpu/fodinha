@@ -440,7 +440,7 @@ function renderActions() {
     const champion = game.champion;
     const takers = game.result.filter(r => r.penalty > 0);
     const takenSummary = takers.length ? takers.map(r => `${NAMES[r.id]} tomou ${r.penalty}`).join(', ') + '.' : 'Ninguém tomou nada.';
-    html = `<div class="round-summary"><div><span class="eyebrow">${finished ? 'A ÚLTIMA CADEIRA' : `RODADA ${game.round} · A CONTA CHEGOU`}</span><h3>${finished ? champion === null ? 'Todo mundo caiu. Essa foi boa.' : `${NAMES[champion]} ${champion === 0 ? 'venceu' : 'venceu'} a partida!` : game.eliminated.length ? `${game.eliminated.map(id => NAMES[id]).join(', ')} ${game.eliminated.length === 1 ? 'caiu' : 'caíram'} fora.` : 'Palpite dado, palito contado.'}</h3><p>${finished ? 'Já pode pedir a revanche.' : game.eliminated.length ? 'A próxima começa com uma carta às cegas.' : 'Quem acertou a chamada escapou dos palitos.'}</p></div><p class="taken-summary">${takenSummary}</p><div class="result-chips">${game.result.map(r => `<span>${NAMES[r.id]} <b>${r.penalty ? `+${r.penalty}` : '✓'}</b></span>`).join('')}</div></div><button class="primary" id="${finished ? 'replay' : 'advance-round'}">${finished ? 'Jogar de novo' : 'Próxima rodada'} <span>→</span></button>`;
+    html = `<div class="round-summary"><div><span class="eyebrow">${finished ? 'A ÚLTIMA CADEIRA' : `RODADA ${game.round} · A CONTA CHEGOU`}</span><h3>${finished ? champion === null ? 'Todo mundo caiu. Essa foi boa.' : `${NAMES[champion]} ${champion === 0 ? 'venceu' : 'venceu'} a partida!` : game.eliminated.length ? `${game.eliminated.map(id => NAMES[id]).join(', ')} ${game.eliminated.length === 1 ? 'caiu' : 'caíram'} fora.` : 'Palpite dado, palito contado.'}</h3><p>${finished ? 'Já pode pedir a revanche.' : game.eliminated.length ? 'A próxima começa com uma carta às cegas.' : 'Quem acertou a chamada escapou dos palitos.'}</p></div><p class="taken-summary">${takenSummary}</p><div class="result-chips">${game.result.map(r => `<span>${NAMES[r.id]} <b>${r.penalty ? `+${r.penalty}` : '✓'}</b></span>`).join('')}</div></div>${finished ? '<button class="primary" id="replay">Jogar de novo <span>→</span></button>' : '<span class="auto-settle">Próxima rodada em instantes…</span>'}`;
   }
   $('#action-panel').innerHTML = html;
 }
@@ -474,6 +474,14 @@ function collectCards() {
 }
 function schedule() {
   clearTimeout(timer);
+  if (game?.phase === 'roundEnd') {
+    const currentGame = game;
+    timer = setTimeout(() => {
+      if (game !== currentGame || game.phase !== 'roundEnd') return;
+      advanceRound(game); update();
+    }, 3500);
+    return;
+  }
   if (game?.phase === 'trickEnd') {
     const currentGame = game;
     timer = setTimeout(() => {
@@ -517,7 +525,6 @@ document.addEventListener('click', e => {
   if (b.id === 'start-game') { game = createGame(options); update(); return; }
   if (b.dataset.bid !== undefined && game?.phase === 'bidding' && game.turn === 0) { bid(game, 0, Number(b.dataset.bid)); update(); return; }
   if (b.dataset.card && game?.phase === 'playing' && game.turn === 0) { play(game, 0, b.dataset.card); tickSound(); update(); return; }
-  if (b.id === 'advance-round') { advanceRound(game); update(); }
 });
 render();
 

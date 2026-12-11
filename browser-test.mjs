@@ -32,10 +32,11 @@ assert.equal(await page.locator('#seats .face').count(), 5);
 assert.equal(await page.locator('#human-hand [data-card]').count(), 0);
 await page.screenshot({ path: '/workspace/fodinha/blind-round.png', fullPage: true, animations: 'disabled' });
 await page.locator('[data-bid="0"]').click();
-await page.clock.runFor(25000);
+for (let elapsed = 0; elapsed < 35000 && !await page.locator('.taken-summary').count(); elapsed += 250) await page.clock.runFor(250);
+assert.equal(await page.locator('.taken-summary').count(), 1);
 assert.equal(await page.locator('#human-hand [data-card]').count(), 0, 'last blind card is played automatically');
 assert.equal(await page.locator('#advance-trick').count(), 0, 'final hand settles automatically');
-assert.equal(await page.locator('#advance-round').count(), 1);
+assert.equal(await page.locator('#advance-round').count(), 0, 'rounds advance without a button');
 assert.equal(await page.locator('.played').count(), 6);
 assert.equal(await page.locator('.deck-stack .back').count(), 1);
 assert.equal(await page.locator('.manilha-note').count(), 0);
@@ -61,7 +62,7 @@ const expectedPenaltySummary = await page.locator('.result-chips > span').evalua
 });
 assert.equal(await page.locator('.taken-summary').innerText(), expectedPenaltySummary);
 assert.equal(await page.locator('#seats .bid-stick').count(), 0);
-await page.locator('#advance-round').click();
+await page.clock.runFor(3500);
 assert.equal(await page.locator('#human-hand .face').count(), 2);
 assert.equal(await page.locator('#seats .face').count(), 0);
 assert.equal(await page.locator('#human-hand .back').count(), 0);
@@ -77,6 +78,7 @@ await page.setViewportSize({ width: 1440, height: 1050 });
 let steps = 0, finished = false, sawElimination = false;
 while (++steps < 1500) {
   assert.equal(await page.locator('#advance-trick').count(), 0, 'all hands advance automatically');
+  assert.equal(await page.locator('#advance-round').count(), 0, 'all rounds advance automatically');
   if (await page.locator('#replay').count()) { finished = true; break; }
   if (await page.locator('.score-row.eliminated').count()) sawElimination = true;
   if (await page.locator('[data-bid]:enabled').count()) {
@@ -85,8 +87,6 @@ while (++steps < 1500) {
     assert.ok(await page.locator('#human-hand .card').count() > 1, 'a forced last card never asks for a click');
     await page.locator('[data-card]').first().click();
 
-  } else if (await page.locator('#advance-round').count()) {
-    await page.locator('#advance-round').click();
   }
   await page.clock.runFor(15000);
 }

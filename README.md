@@ -62,6 +62,6 @@ O monte e a vira mudam para baixo e para a esquerda depois das chamadas. As cart
 
 O rótulo do baralho é MONTE. Durante as jogadas, ele fica mais abaixo e à esquerda. Os marcadores pessoais CHAMOU e FEZ usam os mesmos grãos dos outros jogadores, com texto reforçado para leitura.
 
-Depois da última mão, a rodada é contabilizada automaticamente após uma breve pausa. O único botão para continuar é Próxima rodada. Todas as mãos da mesma rodada avançam automaticamente: o resultado fica visível por 1,6 segundo, as cartas são recolhidas com uma transição de 0,7 segundo, e a próxima mão começa. Quem prefere movimento reduzido recebe a mesma pausa sem animação.
+Depois da última mão, a rodada é contabilizada automaticamente após uma breve pausa. O resumo dos pontos fica visível por 3,5 segundos e a próxima rodada começa automaticamente, sem botão de avanço. A partida só para quando há um vencedor ou todos são eliminados. Todas as mãos da mesma rodada avançam automaticamente: o resultado fica visível por 1,6 segundo, as cartas são recolhidas com uma transição de 0,7 segundo, e a próxima mão começa. Quem prefere movimento reduzido recebe a mesma pausa sem animação.
 
 A mesa tem bordas grossas de madeira e sombra de espessura. Os jogadores ficam nas extremidades, com as cartas apoiadas visualmente no retrato circular. O aviso adicional abaixo do placar foi removido.
