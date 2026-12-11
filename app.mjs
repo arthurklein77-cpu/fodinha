@@ -93,7 +93,7 @@ function renderActions() {
     const humanTurn = game.turn === 0;
     html = `<div class="action-icon ${humanTurn ? '' : 'thinking'}">${humanTurn ? '↟' : '✳'}</div><div><span class="eyebrow">${humanTurn ? 'SUA VEZ' : 'A MESA TÁ GIRANDO'}</span><h3>${humanTurn ? game.players[0].hand.length === 1 ? 'Última carta. A mesa come sozinha.' : 'Escolha uma carta da sua mão.' : `${NAMES[game.turn]} ${phase === 'bidding' ? 'está pensando na chamada…' : 'está escolhendo a carta…'}`}</h3><p>${humanTurn ? `Você chamou ${game.players[0].bid} e já fez ${game.players[0].won}.` : game.players[0].out ? 'Você caiu, mas pode acompanhar até o fim.' : 'Vai preparando a desculpa.'}</p></div>`;
   } else if (phase === 'trickEnd') {
-    html = `<div class="action-icon">${game.trickWinner === null ? '=' : '✦'}</div><div><h3>${game.trickWinner === null ? 'empardou, ninguem fez' : `${NAMES[game.trickWinner]} ganhou a mão.`}</h3><p>${game.trickWinner === null ? `${NAMES[game.leader]} volta a sair.` : 'Uma a mais nas mãos feitas.'}</p></div>${game.trick === game.size ? '<span class="auto-settle">Fechando a conta…</span>' : '<button class="primary" id="advance-trick">Próxima mão <span>→</span></button>'}`;
+    html = `<div class="action-icon">${game.trickWinner === null ? '=' : '✦'}</div><div><h3>${game.trickWinner === null ? 'empardou, ninguem fez' : `${NAMES[game.trickWinner]} ganhou a mão.`}</h3><p>${game.trickWinner === null ? `${NAMES[game.leader]} volta a sair.` : 'Uma a mais nas mãos feitas.'}</p></div><span class="auto-settle">${game.trick === game.size ? 'Fechando a conta…' : 'Recolhendo as cartas…'}</span>`;
   } else {
     const finished = phase === 'finished';
     const champion = game.champion;
@@ -104,6 +104,7 @@ function renderActions() {
   $('#action-panel').innerHTML = html;
 }
 function render() {
+  if (game?.phase !== 'trickEnd') $('#table').classList.remove('collecting');
   $('#table').classList.toggle('cards-on-table', !!game && game.phase !== 'bidding');
   renderScores(); renderSeats(); renderCenter(); renderBottom(); renderActions();
   $('#table-status').textContent = !game ? 'Seis lugares. Nenhum santo.' : `${active(game).length} na mesa · ${game.size === 1 ? 'rodada às cegas' : `${game.size} cartas por jogador`}`;
@@ -119,10 +120,32 @@ function tickSound() {
     osc.start(); osc.stop(audio.currentTime + .1);
   } catch {}
 }
+function collectCards() {
+  const target = game.trickWinner === null ? $('.deck-stack') : $(`.seat-${game.trickWinner} .seat-person`);
+  const destination = target.getBoundingClientRect();
+  document.querySelectorAll('.played').forEach((card, index) => {
+    const origin = card.getBoundingClientRect();
+    card.style.setProperty('--collect-x', `${destination.left + destination.width / 2 - origin.left - origin.width / 2}px`);
+    card.style.setProperty('--collect-y', `${destination.top + destination.height / 2 - origin.top - origin.height / 2}px`);
+    card.style.setProperty('--collect-delay', `${index * 30}ms`);
+  });
+  $('#table').classList.add('collecting');
+}
 function schedule() {
   clearTimeout(timer);
-  if (game?.phase === 'trickEnd' && game.trick === game.size) {
-    timer = setTimeout(() => { advanceTrick(game); update(); }, 1400);
+  if (game?.phase === 'trickEnd') {
+    const currentGame = game;
+    timer = setTimeout(() => {
+      if (game !== currentGame || game.phase !== 'trickEnd') return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        advanceTrick(game); update(); return;
+      }
+      collectCards();
+      timer = setTimeout(() => {
+        if (game !== currentGame || game.phase !== 'trickEnd') return;
+        advanceTrick(game); update();
+      }, 700);
+    }, 1600);
     return;
   }
   if (!game || !['bidding', 'playing'].includes(game.phase)) return;
@@ -153,7 +176,6 @@ document.addEventListener('click', e => {
   if (b.id === 'start-game') { game = createGame(options); update(); return; }
   if (b.dataset.bid !== undefined && game?.phase === 'bidding' && game.turn === 0) { bid(game, 0, Number(b.dataset.bid)); update(); return; }
   if (b.dataset.card && game?.phase === 'playing' && game.turn === 0) { play(game, 0, b.dataset.card); tickSound(); update(); return; }
-  if (b.id === 'advance-trick') { advanceTrick(game); update(); return; }
   if (b.id === 'advance-round') { advanceRound(game); update(); }
 });
 render();

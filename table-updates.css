@@ -117,3 +117,12 @@
 .seat-0 .token-group>small{font-size:7px;line-height:10px;color:#303b28;letter-spacing:.4px}
 .seat-0 .bid-tally,.seat-0 .won-tally{min-height:17px}
 .seat-0 .corn-kernel{width:8px;height:11px}
+.auto-settle{font-size:10px;color:#7b816a;margin-left:auto;white-space:nowrap}
+.table.collecting .played{pointer-events:none;animation:collect-hand .5s cubic-bezier(.4,0,.65,1) var(--collect-delay) both}
+.table.collecting .played .card{animation:turn-collected-card .4s ease-in-out var(--collect-delay) both}
+.table.collecting .played>span{transition:opacity .15s;opacity:0}
+.table.collecting .trick-result{animation:fade-hand-result .5s ease forwards}
+@keyframes collect-hand{0%{translate:0 0;scale:1;opacity:1}100%{translate:var(--collect-x) var(--collect-y);scale:.15;opacity:0}}
+@keyframes turn-collected-card{0%{rotate:y 0deg}50%{rotate:y 85deg}100%{rotate:y 170deg}}
+@keyframes fade-hand-result{to{opacity:0;translate:0 -8px}}
+@media(prefers-reduced-motion:reduce){.table.collecting .played,.table.collecting .played .card{animation:none}}

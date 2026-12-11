@@ -76,6 +76,7 @@ for (const width of [320, 768, 1024, 1440]) {
 await page.setViewportSize({ width: 1440, height: 1050 });
 let steps = 0, finished = false, sawElimination = false;
 while (++steps < 1500) {
+  assert.equal(await page.locator('#advance-trick').count(), 0, 'all hands advance automatically');
   if (await page.locator('#replay').count()) { finished = true; break; }
   if (await page.locator('.score-row.eliminated').count()) sawElimination = true;
   if (await page.locator('[data-bid]:enabled').count()) {
@@ -83,8 +84,7 @@ while (++steps < 1500) {
   } else if (await page.locator('[data-card]').count()) {
     assert.ok(await page.locator('#human-hand .card').count() > 1, 'a forced last card never asks for a click');
     await page.locator('[data-card]').first().click();
-  } else if (await page.locator('#advance-trick').count()) {
-    await page.locator('#advance-trick').click();
+
   } else if (await page.locator('#advance-round').count()) {
     await page.locator('#advance-round').click();
   }
