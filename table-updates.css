@@ -181,3 +181,4 @@
 @media(max-width:360px){.played-0{top:345px;bottom:auto}}
 @media(max-width:900px){.seat-1 .player-hub>.mini-hand{left:calc(100% - 8px)}.seat-4 .player-hub>.mini-hand,.seat-5 .player-hub>.mini-hand{left:8px}.played-1{left:36%}.played-4,.played-5{left:64%}}
 @media(max-width:360px){.played-1{left:38%}.played-4,.played-5{left:62%}}
+@media(min-width:901px) and (max-width:1200px){.played-1{left:26%}.played-4,.played-5{left:74%}}
