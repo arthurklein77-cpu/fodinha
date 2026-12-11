@@ -1,0 +1,119 @@
+/* Player cards sit toward the middle, next to their owner's seat. */
+.played-cards,.played-cards:has(.played:nth-child(4)){inset:0;transform:none;width:100%;height:100%;display:block;pointer-events:none}
+.played{position:absolute;transform:translateX(-50%)}
+.played-1{left:25%;top:220px}.played-2{left:34%;top:175px}.played-3{left:66%;top:175px}.played-4{left:75%;top:220px}.played-5{left:74%;top:390px}.played-0{left:50%;top:290px}
+.played-cards:has(.played:nth-child(4)) .card{width:63px;height:91px}
+.played-cards:has(.played:nth-child(4)) .card-corner{font-size:11px;line-height:12px}
+.played-cards:has(.played:nth-child(4)) .card-corner .suit-art{width:10px;height:11px}
+.played-cards:has(.played:nth-child(4)) .card-pips .suit-art{width:17px;height:19px}
+.played-cards:has(.played:nth-child(4)) .count-1 .suit-art{width:32px;height:36px}
+.played>span{font-size:9px}.played.winner>span{font-weight:700}
+.seat-info:empty{display:none}.seat-info:has(+.round-tokens){display:none}
+.seat>.mini-hand,.seat>.card{position:absolute;top:0;margin:0}
+.seat-1>.mini-hand,.seat-1>.card{right:calc(100% - 8px)}
+.seat-4>.mini-hand,.seat-4>.card,.seat-5>.mini-hand,.seat-5>.card{left:calc(100% - 8px)}
+.seat-2>.mini-hand,.seat-2>.card{right:calc(100% - 10px)}
+.seat-3>.mini-hand,.seat-3>.card{left:calc(100% - 10px)}
+.seat-0 .seat-person{display:grid;width:42px;height:42px}
+.seat-0{bottom:12px}.seat-0 .seat-name{font-size:10px;margin-top:4px}.seat-0 .you-symbol{font-size:25px}
+#human-hand{bottom:114px}.hand-cards{min-height:100px}.hand-label{font-size:7px;margin-bottom:7px}
+.round-tokens{display:flex;align-items:flex-start;justify-content:center;gap:12px;margin-top:7px;min-height:32px}
+.token-group{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:31px}
+.token-group>small{font-size:6px;letter-spacing:.7px;font-weight:650;color:#51442e}
+.bid-tally,.won-tally{display:flex;align-items:center;justify-content:center;gap:3px;min-height:14px;max-width:50px;flex-wrap:wrap}
+.bid-stick{width:3px;height:17px;border-radius:2px;background:linear-gradient(90deg,#765026,#e7bc7c 55%,#b58046);box-shadow:1px 1px 1px #46311d66;transform:rotate(-6deg)}
+.bid-stick:nth-child(even){transform:rotate(6deg)}
+.corn-kernel{display:block;width:8px;height:11px;border:1px solid #ac7626;border-radius:45% 45% 36% 36%;background:radial-gradient(ellipse at 35% 25%,#ffe39a 0,#e9b84c 45%,#c08924 100%);box-shadow:1px 2px 2px #50371666,inset 0 -2px 0 #9f6e2522;transform:rotate(-14deg);position:relative}
+.corn-kernel:after{content:'';position:absolute;left:3px;top:4px;width:1px;height:5px;background:#ab7b2c55;transform:rotate(8deg)}
+.corn-kernel:nth-child(even){transform:rotate(20deg)}.token-zero{font-size:13px;color:#5a4c31;line-height:14px}
+.vira-zone{top:305px;left:35%;gap:7px;transform:translateX(-50%);z-index:2}
+.deck-and-vira{display:flex;align-items:center;gap:7px}.deck-and-vira>.face{transform:rotate(9deg)}
+.deck-stack{position:relative;transform:rotate(-5deg);isolation:isolate}
+.deck-stack:before,.deck-stack:after{content:'';position:absolute;inset:2px -2px -3px 1px;background:#d3bf93;border:1px solid #9a7c4d;border-radius:4px;z-index:-1;box-shadow:0 2px 2px #3c2a2044}
+.deck-stack:before{inset:4px -3px -6px 3px}
+.vira-zone .card.small{width:49px;height:72px}.vira-zone .card-corner{font-size:9px;line-height:10px}.vira-zone .card-corner .suit-art{width:8px;height:9px}
+.vira-zone .card-pips .suit-art{width:13px;height:15px}.vira-zone .count-1 .suit-art{width:27px;height:31px}
+.vira-zone .table-label{font-size:7px;letter-spacing:1.2px}.vira-zone .manilha-note{font-size:8px}
+.trick-result{top:260px}.table-instruction{top:270px}
+@media(min-width:1500px){.played-1,.played-4{top:240px}.played-5{top:410px}.vira-zone{top:325px}.played-0{top:315px}}
+@media(max-width:1200px){.seat-1>.mini-hand,.seat-1>.card{right:calc(100% - 29px)}.seat-4>.mini-hand,.seat-4>.card,.seat-5>.mini-hand,.seat-5>.card{left:calc(100% - 29px)}.seat-2>.mini-hand,.seat-2>.card{right:calc(100% - 15px)}.seat-3>.mini-hand,.seat-3>.card{left:calc(100% - 15px)}.played-1{left:25%;top:208px}.played-4{left:75%;top:208px}.played-2{left:34%;top:157px}.played-3{left:66%;top:157px}.played-5{left:73%;top:377px}.played-0{top:290px}.vira-zone{left:30%;top:314px}}
+@media(max-width:900px){.seat-1{left:13%}.seat-4,.seat-5{left:87%}.seat-2{left:29%}.seat-3{left:71%}.seat-1>.mini-hand,.seat-1>.card,.seat-2>.mini-hand,.seat-2>.card{right:auto;left:calc(50% - 21px);top:108px}.seat-4>.mini-hand,.seat-4>.card,.seat-5>.mini-hand,.seat-5>.card,.seat-3>.mini-hand,.seat-3>.card{left:calc(50% - 21px);top:108px}.seat>.mini-hand{left:calc(50% - 33px);top:108px}.seat .round-tokens{gap:6px;min-height:30px}.token-group{min-width:27px}.bid-tally,.won-tally{gap:2px;max-width:34px}.corn-kernel{width:7px;height:10px}.bid-stick{width:2px;height:15px}.token-group>small{font-size:5px}.played-1{left:29%;top:231px}.played-4{left:71%;top:231px}.played-2{left:38%;top:175px}.played-3{left:62%;top:175px}.played-5{left:73%;top:367px}.played-0{left:51%;top:345px}.played-cards .card.small,.played-cards:has(.played:nth-child(4)) .card{width:45px;height:65px}.played-cards .card.small .card-corner{font-size:8px;line-height:9px}.played-cards .card.small .card-corner .suit-art{width:7px;height:7px}.played-cards .card.small .card-pips .suit-art{width:12px;height:13px}.played-cards .card.small .count-1 .suit-art{width:25px;height:27px}.played>span{font-size:7px}.vira-zone{left:29%;top:332px}.vira-zone .card.small{width:32px;height:46px}.vira-zone .card.small .card-corner{font-size:6px;line-height:6px;left:2px;top:2px}.vira-zone .card.small .card-corner.inverted{left:auto;top:auto;right:2px;bottom:2px}.vira-zone .card.small .card-corner .suit-art{width:5px;height:5px}.vira-zone .card.small .card-pips .suit-art{width:8px;height:9px}.vira-zone .card.small .count-1 .suit-art{width:18px;height:21px}.vira-zone .table-label{font-size:6px;letter-spacing:.8px}.deck-and-vira{gap:5px}.vira-zone .manilha-note{font-size:7px}.trick-title{top:303px;font-size:12px}.table-instruction{top:278px;font-size:8px}.trick-result{top:306px;font-size:8px}.seat-0{bottom:9px}.seat-0 .seat-person{width:35px;height:35px}.seat-0 .round-tokens{margin-top:5px;min-height:26px}#human-hand{bottom:113px}.hand-label{font-size:6px}.hand-cards{min-height:85px}.hand-cards .card{width:54px;height:78px}.hand-cards:has(.card:nth-child(5)) .card{width:42px;height:62px}}
+@media(max-width:700px){.played-1,.played-4{top:239px}.played-2,.played-3{top:178px}.played-5{top:383px}.played-0{top:357px}.vira-zone{top:347px;left:28%}.trick-title{top:318px}.trick-result{top:318px}.table-instruction{top:299px}#human-hand{bottom:113px}.below-table>span:last-child{font-size:7px}}
+@media(prefers-reduced-motion:no-preference){.played{animation:place-card .25s ease-out}@keyframes place-card{from{opacity:0;translate:0 -10px}to{opacity:1;translate:0 0}}}
+.played-0{top:270px}.trick-result{top:230px}
+@media(min-width:1500px){.played-0{top:295px}}
+@media(max-width:900px){.played-0{top:310px}.played-1{left:27%}.played-4{left:73%}.trick-title{top:270px}.trick-result{top:283px}.trick-title:has(~.trick-result){visibility:hidden}}
+@media(max-width:700px){.played-0{top:310px}.trick-title{top:274px}.trick-result{top:284px}}
+
+/* Keep the human's played card beside their avatar, below the remaining hand. */
+.played-0{left:calc(50% - 86px);top:auto;bottom:18px}
+@media(min-width:901px){.played-2{left:calc(30% + 85px);top:43px}.played-3{left:calc(70% - 85px);top:43px}}
+@media(max-width:900px){.played-0{left:calc(50% - 64px);top:auto;bottom:24px}}
+
+/* Original supplied Spanish deck; rendered as a sprite without changing its art. */
+.card.printed-card{padding:0;border:0;background:#f5f5f2;overflow:hidden;aspect-ratio:118/180}
+.card.printed-card:after{display:none}
+.card-skin{display:block;position:absolute;inset:0;background-image:var(--deck-image);background-repeat:no-repeat;border-radius:inherit}
+.card.printed-card.back{border:0}
+.mini-hand>span{background-image:var(--deck-image);background-size:1210.1694915% 506.7039106%;background-position:9.16030534% 100%;border:0;aspect-ratio:118/179}
+.deck-and-vira{gap:0;position:relative;padding-left:0}
+.deck-stack{z-index:2;margin-right:-13px;translate:0 5px;rotate:-3deg}
+.deck-and-vira>.face{z-index:1;transform:rotate(12deg)}
+@media(max-width:900px){.deck-stack{margin-right:-8px;translate:0 3px}}
+
+.action-panel .taken-summary{margin-top:10px;color:var(--ink);font-weight:550;line-height:1.7}
+
+/* The local hand is held at the bottom edge, separate from cards on the table. */
+#human-hand{--hand-width:86px;--hand-height:132px;--hand-overlap:-46px;bottom:-33px;z-index:6}
+#human-hand .hand-label{position:absolute;top:-24px;left:50%;transform:translateX(-50%);margin:0;pointer-events:none}
+#human-hand .hand-cards{height:var(--hand-height);min-height:0;gap:0;align-items:flex-start;isolation:isolate}
+#human-hand .hand-cards>.card{width:var(--hand-width);height:var(--hand-height);position:relative;z-index:var(--fan-index);transform-origin:50% 100%;transform:translateY(var(--fan-drop,0px)) rotate(var(--fan-angle,0deg));box-shadow:-2px 1px 5px #30221866}
+#human-hand .hand-cards>.card+.card{margin-left:var(--hand-overlap)}
+#human-hand .hand-cards>.card.playable:hover,#human-hand .hand-cards>.card.playable:focus-visible{transform:translateY(calc(var(--fan-drop,0px) - 28px)) rotate(var(--fan-angle,0deg));z-index:10;box-shadow:0 0 0 2px #486343,0 5px 10px #30221866}
+.seat-0{bottom:121px}.played-0{bottom:134px}
+#human-hand:has(.spectator-label){bottom:23px}
+@media(max-width:900px){#human-hand{--hand-width:68px;--hand-height:104px;--hand-overlap:-36px;bottom:-27px}.seat-0{bottom:105px}.played-0{bottom:117px}#human-hand .hand-label{top:-20px}}
+@media(max-width:700px){#human-hand{--hand-width:72px;--hand-height:110px;--hand-overlap:-39px;bottom:-29px}.seat-0{bottom:112px}.played-0{bottom:124px}}
+@media(max-width:360px){#human-hand{--hand-width:64px;--hand-height:98px;--hand-overlap:-37px;bottom:-25px}}
+[hidden]{display:none!important}
+.table-bids{position:absolute;left:59%;top:303px;transform:translateX(-50%);width:210px;text-align:center;z-index:7;color:#393d2b}
+.table-bids:empty{display:none}.table-bids .eyebrow{color:#534931;font-size:7px;letter-spacing:1.3px}
+.table-bids h3{font:400 16px/1.4 var(--serif);margin:5px 0 11px}
+.table-bids .bid-buttons{justify-content:center;margin:0;gap:6px;max-width:none}
+.table-bids .bid-button{width:34px;height:38px;background:#efe3c5;border-color:#92754e99;box-shadow:0 2px 3px #503b2633;font-size:18px;color:#3b4a32}
+.table-bids .bid-button:hover:not(:disabled){background:#3e563b;color:#f7f2df}
+.table-bids p{font-size:8px;margin:11px 0 0;color:#57492f;line-height:1.5}
+@media(max-width:1200px){.table-bids{left:60%;width:180px;top:297px}.table-bids .bid-buttons{gap:5px}.table-bids .bid-button{width:30px;height:33px;font-size:17px}}
+@media(max-width:900px){.table-bids{left:63%;width:137px;top:305px}.table-bids h3{font-size:12px;margin:3px 0 8px}.table-bids .bid-buttons{gap:4px}.table-bids .bid-button{width:28px;height:30px;font-size:15px}.table-bids p{font-size:7px;margin-top:7px}.table-bids .eyebrow{font-size:6px}}
+@media(max-width:700px){.table-bids{top:307px}}
+.table-bids{left:63%}
+.table:has(.table-bids:not(:empty)) .trick-title{visibility:hidden}
+@media(max-width:1200px){.table-bids{left:67%;top:288px}}
+@media(max-width:900px){.table-bids{left:63%;top:278px}}
+/* Move the stock away from played cards once calls have finished. */
+.vira-zone{transition:left .35s ease,top .35s ease}
+.table.cards-on-table .vira-zone{left:23%;top:395px}
+@media(min-width:1500px){.table.cards-on-table .vira-zone{top:415px}}
+@media(max-width:1200px){.table.cards-on-table .vira-zone{left:19%;top:395px}}
+@media(max-width:900px){.table.cards-on-table .vira-zone{left:13%;top:421px}}
+@media(max-width:360px){.table.cards-on-table .vira-zone{left:13%;top:355px}}
+#human-hand .hand-cards{isolation:isolate}
+@media(max-width:700px){#human-hand{--hand-overlap:-36px}}
+@media(max-width:360px){#human-hand{--hand-overlap:-34px}}
+@media(max-width:360px){.table.cards-on-table .vira-zone{top:350px}.vira-zone .card.small{width:26px;height:38px}}
+@media(max-width:360px){.table.cards-on-table .vira-zone{left:9%}}
+/* Inspect original artwork at any turn; only cards with data-card can be played. */
+#human-hand .hand-cards>.card.face:hover,#human-hand .hand-cards>.card.face:focus-visible{transform:translateY(-68px) rotate(0deg) scale(1.1);z-index:20;box-shadow:0 0 0 2px #486343,0 8px 15px #30221866;cursor:zoom-in}
+#human-hand .hand-cards>.card.face.playable:hover{cursor:pointer}
+.vira-zone:has(.face:hover),.vira-zone:has(.face:focus-visible){z-index:8}
+.deck-and-vira>.face:hover,.deck-and-vira>.face:focus-visible{transform:translate(12px,-20px) rotate(0deg) scale(1.4);z-index:5;box-shadow:0 0 0 2px #486343,0 6px 12px #30221866;cursor:zoom-in}
+.vira-zone .face{transition:transform .2s,box-shadow .2s}
+.table.cards-on-table .vira-zone{left:15%;top:430px}
+@media(min-width:1500px){.table.cards-on-table .vira-zone{top:455px}}
+@media(max-width:1200px){.table.cards-on-table .vira-zone{left:12%;top:430px}}
+@media(max-width:900px){.table.cards-on-table .vira-zone{left:10%;top:455px}#human-hand .hand-cards>.card.face:hover,#human-hand .hand-cards>.card.face:focus-visible{transform:translateY(-60px) rotate(0deg) scale(1.12)}}
+@media(max-width:360px){.table.cards-on-table .vira-zone{left:9%;top:455px}}
+.seat-0 .round-tokens{position:relative;z-index:4;gap:10px;margin-top:8px}
+.seat-0 .token-group>small{font-size:7px;line-height:10px;color:#303b28;letter-spacing:.4px}
+.seat-0 .bid-tally,.seat-0 .won-tally{min-height:17px}
+.seat-0 .corn-kernel{width:8px;height:11px}

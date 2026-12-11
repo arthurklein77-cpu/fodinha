@@ -1,0 +1,16 @@
+{
+  "name": "fodinha-mesa-de-bar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test engine.test.mjs",
+    "build": "node build.mjs",
+    "prestart": "node build.mjs",
+    "test:browser": "node browser-test.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

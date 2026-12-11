@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283c33">
+  <meta name="description" content="Fodinha de mesa: cartas gastas, palitos na conta e cinco figuras esperando sua chamada.">
+  <title>Fodinha — a mesa tá posta.</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Fodinha, início"><span class="brand-mark">f<span>♣</span></span><span>fodinha<small>BARALHO NA MESA. AMIZADE EM JOGO.</small></span></a>
+    <nav><span class="mode-label"><i></i> MESA COM BOTS</span><button class="quiet" id="rules-button"><span aria-hidden="true">ⓘ</span> Como jogar</button><button class="icon-button" id="sound-button" aria-label="Ativar sons" title="Ativar sons">♪<span class="sound-off">/</span></button></nav>
+  </header>
+  <main class="layout">
+    <section class="game-area" aria-label="Mesa de jogo">
+      <div class="table-heading"><div><span class="eyebrow">O DE SEMPRE, SEMPRE DIFERENTE.</span><h1>A mesa tá posta<span>.</span></h1></div><span class="table-number">MESA <b>01</b></span></div>
+      <div class="table" id="table"><div class="wood-grain"></div><div class="table-rim"></div><div id="seats"></div><div id="center"></div><div id="human-hand"></div><div class="table-stamp">FEITO PRA DAR RESENHA<span>♣ &nbsp; DESDE A PRIMEIRA CHAMADA &nbsp; ♣</span></div></div>
+      <div class="below-table"><span><i class="status-dot"></i> <span id="table-status">Seis lugares. Nenhum santo.</span></span><span>Milho: chamou e fez <b>·</b> Palitos: pontos</span></div>
+      <section id="action-panel" class="action-panel" aria-live="polite"></section>
+    </section>
+    <aside class="sidebar">
+      <section class="scoreboard"><div class="section-title"><h2>A conta</h2><span>PALITOS</span></div><p class="muted">Errou a chamada? Vai pra conta.</p><div id="score-rows"></div><div class="score-foot"><span class="tiny-sticks">╱╱╱╱╱</span> Com 5 pontos, tá fora da mesa.</div></section>
+      <section id="sidebar-bottom" class="sidebar-bottom"></section>
+      <div class="bar-note"><span>✳</span><p>Aqui a carta é velha.<br>A desculpa é sempre nova.</p></div>
+    </aside>
+  </main>
+  <footer><span>FODINHA <b>·</b> UM BOM MOTIVO PRA SENTAR À MESA.</span><span>Sem dinheiro. Só a honra.</span></footer>
+  <dialog id="rules-dialog"><div class="dialog-head"><span class="eyebrow">ANTES DE DAR AS CARTAS</span><button class="icon-button" data-close="rules-dialog" aria-label="Fechar regras">×</button></div><h2>É fácil jogar.<br>Difícil é acertar.</h2><div class="rules-copy"><p><b>Faça sua chamada.</b> Antes das cartas irem à mesa, diga quantas vazas vai fazer. Cada jogador joga uma carta por vaza. Pode jogar qualquer carta, sem obrigação de seguir naipe.</p><p><b>A ordem, da maior para a menor:</b><br>3 · 2 · 1 · 12 · 11 · 10 · 7 · 6 · 5 · 4</p><p><b>A vira manda na manilha.</b> O próximo valor nessa sequência crescente vira manilha: 4 → 5 → 6 → 7 → 10 → 11 → 12 → 1 → 2 → 3 → 4. Entre manilhas: paus > copas > espadas > ouros. Os outros naipes têm a mesma força.</p><p><b>Última carta na mão.</b> Depois das chamadas, quando chega sua vez e você só tem uma carta, a mesa joga ela automaticamente — inclusive na rodada cega.</p><p><b>Uma carta? É às cegas.</b> Você vê as cartas dos outros, mas não a sua. Com duas ou mais, só vê sua própria mão.</p><p><b>Marcadores na mesa.</b> Os grãos de milho ao lado do jogador mostram quantas mãos chamou e quantas fez, em grupos separados. Os palitos ficam somente no contador lateral de pontos. Zero aparece como um traço. A conta de penalidades fica no placar separado.</p><p><b>Ganhou a mão ou tomou?</b> Quem vence a disputa ganha a mão. “Tomou” é só para os pontos de penalidade por errar o palpite, mostrados no fechamento da rodada.</p><p><b>Os palitos cobram a diferença.</b> Chamou 1 e fez 3? Dois pontos. Quem chega a 5 ou mais sai. Se alguém sair, a próxima rodada recomeça com uma carta cega. Vence quem ficar por último. Se todos caírem juntos, a mesa termina sem vencedor.</p><p><b>Empardou?</b> Ninguém ganha a mão e quem abriu começa a próxima. Com “segunda maior ganha” ativado, as cartas do maior valor empatado são descartadas da disputa e o segundo maior valor vence se for único. Se ele também empatar, ninguém ganha a mão.</p><p><b>Regras da casa.</b> Antes de começar, escolha se o último pode fechar a soma das chamadas e se depois de 6 cartas volta direto a 1 ou desce de uma em uma. A primeira chamada e a saída giram a cada rodada.</p></div><button class="primary full" data-close="rules-dialog">Entendi. Bora pra mesa <span><svg class="arrow-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></span></button></dialog>
+  <dialog id="new-dialog"><h2>Começar outra resenha?</h2><p>A partida atual será encerrada e os palitos zerados.</p><div class="dialog-actions"><button class="secondary" data-close="new-dialog">Continuar aqui</button><button class="primary" id="confirm-new">Nova mesa</button></div></dialog>
+  <script type="module" src="/app.mjs"></script>
+</body></html>
